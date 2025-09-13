@@ -1,0 +1,31 @@
+Normalization Report:
+
+1NF (First Normal Form):
+
+Remove repeating groups and multi-valued attributes.
+
+Example: Instead of storing multiple authors in one field, create a separate Authors table and use a Book_Authors table to link books with authors.
+
+Result: All columns have atomic (single) values.
+
+2NF (Second Normal Form):
+
+Remove partial dependencies (applies to tables with composite keys).
+
+Example: In Book_Authors(BookID, AuthorID, AuthorName), the AuthorName depends only on AuthorID, not the whole key.
+
+Solution: Move author details into an Authors table.
+
+Result: Every non-key attribute depends on the full key.
+
+3NF (Third Normal Form):
+
+Remove transitive dependencies (non-key attributes depending on other non-key attributes).
+
+Example: If Books has PublisherName and PublisherAddress, these depend on PublisherID (not directly on BookID).
+
+Solution: Create a Publishers table and link it with Books.
+
+Result: Non-key attributes depend only on the primary key.
+
+outcome: The Library System database is normalized to 3NF, which avoids redundancy, maintains consistency, and prevents anomalies.
